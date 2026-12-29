@@ -1,0 +1,51 @@
+
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: nextchapter
+  labels:
+    app: nextchapter
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: nextchapter
+
+  template:
+    metadata:
+      labels:
+        app: nextchapter
+
+    spec:
+      containers:
+        - name: nextchapter
+          image: nginx:alpine
+          imagePullPolicy: Always
+
+          ports:
+            - containerPort: 80
+
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
+
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 15
+            periodSeconds: 20
+
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 128Mi
